@@ -1,0 +1,9 @@
+EVALUATE
+CALCULATETABLE(
+    ROW("Value", [New Employees], "Terminated", [Terminated Employees], "Rate", [New Percent])
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value]),
+    TREATAS({/*__YEAR__*/}, 'Employee Months'[SnapshotYear]),
+    TREATAS({/*__MONTH__*/}, 'Employee Months'[SnapshotMonth])
+)

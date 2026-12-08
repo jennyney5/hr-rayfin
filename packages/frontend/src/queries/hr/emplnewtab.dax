@@ -1,0 +1,21 @@
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'Employee Months'[EmpID],
+        'Employee Months'[Department],
+        'Employee Months'[Gender],
+        'Employee Months'[JobRole],
+        'Employee Months'[StartDate],
+        'Employee Months'[MonthlyIncome],
+        'Employee Months'[MaritalStatus],
+        "Value", [Monthly Income],
+        "Income", [Income Sum]
+    )
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value]),
+    TREATAS({/*__YEAR__*/}, 'Employee Months'[SnapshotYear]),
+    TREATAS({/*__MONTH__*/}, 'Employee Months'[SnapshotMonth]),
+    KEEPFILTERS('Employee Months'[IsNew] = TRUE())
+)
+ORDER BY 'Employee Months'[EmpID], 'Employee Months'[Department], 'Employee Months'[Gender], 'Employee Months'[JobRole], 'Employee Months'[StartDate], 'Employee Months'[MonthlyIncome], 'Employee Months'[MaritalStatus]

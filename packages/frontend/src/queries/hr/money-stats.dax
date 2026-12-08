@@ -1,0 +1,9 @@
+EVALUATE
+CALCULATETABLE(
+    ROW("Hourly", [Hourly Rate], "MonthlyRate", [Monthly Rate], "Income", [Monthly Income])
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value]),
+    TREATAS({/*__YEAR__*/}, 'Employee Months'[SnapshotYear]),
+    TREATAS({/*__MONTH__*/}, 'Employee Months'[SnapshotMonth])
+)

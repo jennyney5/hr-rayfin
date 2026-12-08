@@ -1,0 +1,25 @@
+EVALUATE
+CALCULATETABLE(
+    UNION(
+CALCULATETABLE(ADDCOLUMNS(SUMMARIZECOLUMNS(
+        'Employee Months'[SnapshotMonth],
+        "Value", [Terminated CY],
+        "Prior", CALCULATE([Terminated PY], REMOVEFILTERS('Employee Months'[EndMonth])),
+        "AllYears", [Terminated Employees],
+        "Rate", [Attrition Rate],
+        "Label", IF(SELECTEDVALUE('Employee Months'[EndMonth]) = [Selected Month], [Terminated CY])
+    ), "SelectedMonthTerm", FALSE()), KEEPFILTERS(FILTER(ALL('Employee Months'[EndMonth]), 'Employee Months'[EndMonth] <> /*__MONTH__*/))),
+CALCULATETABLE(ADDCOLUMNS(SUMMARIZECOLUMNS(
+        'Employee Months'[SnapshotMonth],
+        "Value", [Terminated CY],
+        "Prior", CALCULATE([Terminated PY], REMOVEFILTERS('Employee Months'[EndMonth])),
+        "AllYears", [Terminated Employees],
+        "Rate", [Attrition Rate],
+        "Label", IF(SELECTEDVALUE('Employee Months'[EndMonth]) = [Selected Month], [Terminated CY])
+    ), "SelectedMonthTerm", TRUE()), KEEPFILTERS(FILTER(ALL('Employee Months'[EndMonth]), 'Employee Months'[EndMonth] = /*__MONTH__*/)))
+)
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value])
+)
+ORDER BY 'Employee Months'[SnapshotMonth], [SelectedMonthTerm]

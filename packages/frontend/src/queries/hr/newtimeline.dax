@@ -1,0 +1,13 @@
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'Employee Months'[StartMonth],
+        "Value", [New CY],
+        "Prior", [New PY],
+        "Label", IF(SELECTEDVALUE('Employee Months'[StartMonth]) = [Selected Month], [New CY])
+    )
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value])
+)
+ORDER BY 'Employee Months'[StartMonth]

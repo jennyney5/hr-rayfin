@@ -1,0 +1,15 @@
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'Employee Months'[__SAT_FIELD__],
+        'Employee Months'[__COMPARISON_FIELD__],
+        "Value", [Employees],
+        "Share", DIVIDE([Employees], CALCULATE([Employees], REMOVEFILTERS('Employee Months'[__COMPARISON_FIELD__])))
+    )
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value]),
+    TREATAS({/*__YEAR__*/}, 'Employee Months'[SnapshotYear]),
+    TREATAS({/*__MONTH__*/}, 'Employee Months'[SnapshotMonth])
+)
+ORDER BY 'Employee Months'[__SAT_FIELD__], 'Employee Months'[__COMPARISON_FIELD__]

@@ -1,0 +1,318 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Bridged tokens — kept in `@theme static` so the CSS vars are always
+   emitted, not tree-shaken when no Tailwind utility consumes them.
+   Required because <VegaVisual> and <DataGrid> read these at runtime via
+   `useCssTheme()` and project them into a JS theme object (Vega's SVG output
+   cannot resolve `var()` references). */
+@theme static {
+  --color-brand: #427b77;
+  --color-brand-foreground: #315f5b;
+  --color-hover: #f5f5f5; /* row/cell hover surface in DataGrid + visuals */
+}
+
+@theme {
+  /* Color tokens — light theme
+     Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
+     Each token has a -foreground pair for text on that surface. */
+  --color-background: #ffffff; /* page background */
+  --color-foreground: #242424; /* default text */
+
+  --color-card: #ffffff; /* card surfaces */
+  --color-card-foreground: #242424;
+
+  --color-popover: #ffffff; /* popover/dropdown surfaces */
+  --color-popover-foreground: #242424;
+
+  --color-primary: #315f5b; /* primary actions & buttons */
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #fafafa; /* secondary actions */
+  --color-secondary-foreground: #242424;
+
+  --color-muted: #f0f0f0; /* subtle backgrounds */
+  --color-muted-foreground: #616161; /* subdued text */
+
+  --color-accent: #f5f5f5; /* accent highlights */
+  --color-accent-foreground: #242424;
+
+  --color-destructive: #c50f1f; /* errors & destructive actions */
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #e0e0e0; /* default border */
+  --color-input: #e0e0e0; /* input field borders */
+  --color-ring: #0f6cbd; /* focus rings */
+
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-4xl: 24px;
+  --radius-5xl: 32px;
+  --radius-6xl: 40px;
+  --radius-full: 9999px;
+  --radius: 6px;
+
+  /* Spacing — 4px grid; use only these tokens, no interpolation. *-nudge = base − 2px.
+     Usage: p-*, m-*, gap-* (e.g. p-400 gap-300) */
+  --spacing-none: 0;
+  --spacing-100-nudge: 2px;
+  --spacing-100: 4px;
+  --spacing-200-nudge: 6px;
+  --spacing-200: 8px;
+  --spacing-300-nudge: 10px;
+  --spacing-300: 12px;
+  --spacing-400: 16px;
+  --spacing-500: 20px;
+  --spacing-600: 24px;
+  --spacing-700: 28px;
+  --spacing-800: 32px;
+
+  /* Font Sizes — 100-based scale 
+     Usage: text-* (e.g. text-300, text-hero-900) */
+  --text-100: 10px;
+  --text-200: 12px;
+  --text-300: 14px;
+  --text-400: 16px;
+  --text-500: 20px;
+  --text-600: 24px;
+  --text-hero-700: 28px;
+  --text-hero-800: 32px;
+  --text-hero-900: 40px;
+  --text-hero-1000: 68px;
+
+  /* Line Heights — paired with font sizes
+     Usage: leading-* (e.g. leading-300) */
+  --leading-100: 14px;
+  --leading-200: 16px;
+  --leading-300: 20px;
+  --leading-400: 22px;
+  --leading-500: 28px;
+  --leading-600: 32px;
+  --leading-hero-700: 36px;
+  --leading-hero-800: 40px;
+  --leading-hero-900: 52px;
+  --leading-hero-1000: 92px;
+
+  /* Font Weights
+     Usage: font-* (e.g. font-semibold) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Families
+     Usage: font-* (e.g. font-heading, font-base) */
+  --font-heading:
+    'Segoe UI', 'Segoe UI Web (West European)',
+    /* headings, titles, display text */ -apple-system, BlinkMacSystemFont,
+    Roboto, 'Helvetica Neue', sans-serif;
+  --font-base:
+    'Segoe UI', 'Segoe UI Web (West European)',
+    /* body text, labels, UI controls */ -apple-system, BlinkMacSystemFont,
+    Roboto, 'Helvetica Neue', sans-serif;
+  --font-monospace:
+    Consolas, 'Courier New', Courier, monospace; /* code, pre-formatted text */
+  --font-numeric:
+    Bahnschrift, 'Segoe UI',
+    /* KPI values, numeric displays */ 'Segoe UI Web (West European)',
+    -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+
+  /* Icon Sizes — 100-based scale
+     Usage: icon-size-* custom utility (e.g. icon-size-200) */
+  --icon-size-100: 12px;
+  --icon-size-200: 16px;
+  --icon-size-300: 20px;
+  --icon-size-400: 24px;
+  --icon-size-500: 28px;
+  --icon-size-600: 32px;
+  --icon-size-700: 48px;
+}
+
+@utility icon-size-* {
+  width: --value(--icon-size-*);
+  height: --value(--icon-size-*);
+}
+
+@layer base {
+  .dark {
+    /* Color tokens — dark theme */
+    --color-background: #292929;
+    --color-foreground: #ffffff;
+
+    --color-card: #292929;
+    --color-card-foreground: #ffffff;
+
+    --color-popover: #292929;
+    --color-popover-foreground: #ffffff;
+
+    --color-primary: #115ea3;
+    --color-primary-foreground: #ffffff;
+
+    --color-secondary: #1f1f1f;
+    --color-secondary-foreground: #ffffff;
+
+    --color-muted: #141414;
+    --color-muted-foreground: #adadad;
+
+    --color-accent: #3d3d3d;
+    --color-accent-foreground: #ffffff;
+
+    --color-destructive: #c50f1f;
+    --color-destructive-foreground: #ffffff;
+
+    --color-border: #525252;
+    --color-input: #525252;
+    --color-ring: #479ef5;
+
+    --color-brand: #115ea3;
+    --color-brand-foreground: #479ef5;
+    --color-hover: #3d3d3d;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.hr-app {
+  --hr-paper: #fffdf2;
+  --hr-ink: #333333;
+  --hr-teal: #315f5b;
+  --hr-mid-teal: #427b77;
+  --hr-gold: #f5d276;
+  --hr-muted: #a1d1cb;
+  --hr-line: #b6b6b6;
+  --hr-stripe: #f8f6ea;
+  min-height: 100%;
+  background: #faebbf;
+  font-family: var(--font-base);
+  color: var(--hr-ink);
+}
+.hr-scroll { overflow-x: auto; }
+.hr-shell { width: 100%; max-width: 1500px; min-width: 1080px; margin: auto; container-type: inline-size; }
+.hr-canvas { position: relative; width: 100%; aspect-ratio: 1250 / 800; font-size: 1cqw; color-scheme: light; }
+.hr-background { position: absolute; left: 0.64%; top: 1%; width: 98.72%; height: 98%; pointer-events: none; }
+.hr-canvas button, .hr-canvas select { font: inherit; color: inherit; }
+.hr-canvas button { cursor: pointer; }
+.hr-canvas button:disabled { cursor: default; opacity: 1; }
+.hr-app button:focus-visible, .hr-app select:focus-visible, .hr-employee-list:focus-visible {
+  outline: 3px solid #e48914; outline-offset: 3px;
+}
+.hr-nav { position: absolute; top: 7.25%; left: 5.12%; width: 58.16%; height: 4.75%; display: flex; align-items: center; }
+.hr-nav button { width: 22.56%; font-size: 1.3cqw; color: #888888; border: 0; background: transparent; padding: 0; }
+.hr-nav button[aria-current] { color: #111111; font-weight: 700; }
+.hr-subtitle { position: absolute; left: 6.32%; top: 16.3%; margin: 0; font-size: 1cqw; }
+.hr-subtitle span { color: var(--hr-mid-teal); font-size: 0.85cqw; }
+.hr-greeting { position: absolute; left: 70.64%; top: 7.9%; font-size: 1.1cqw; color: #e7eeed; line-height: 1.5; }
+.hr-profile-icon { position: absolute; left: 88.48%; top: 6.75%; width: 4.08%; height: 6.375%; object-fit: contain; }
+.hr-period { position: absolute; display: flex; align-items: center; gap: 1%; left: 69.76%; top: 18.5%; width: 24%; height: 4%; }
+.hr-period > span { color: #e7eeed; width: 27%; font-size: 0.9cqw; }
+.hr-period label { min-width: 0; }
+.hr-period label:first-of-type { width: 28%; }
+.hr-period label:last-of-type { width: 44%; }
+.hr-period select { width: 100%; border: 0; background: transparent; padding: 0.15cqw; }
+.hr-period option { background: var(--hr-paper); color: var(--hr-ink); }
+.hr-trend-heading { position: absolute; left: 7.44%; top: 23.2%; margin: 0; font-size: 1.05cqw; letter-spacing: 0.23cqw; font-weight: 700; }
+.hr-new-icon, .hr-term-icon { position: absolute; top: 22.125%; width: 2%; height: 3.125%; object-fit: contain; }
+.hr-new-icon { left: 47.36%; }
+.hr-term-icon { left: 57.2%; }
+.hr-new-caption, .hr-term-caption { position: absolute; top: 37.2%; font-size: 0.9cqw; line-height: 1.35; }
+.hr-new-caption { left: 47.36%; color: #e2e8e7; }
+.hr-term-caption { left: 57.04%; }
+.hr-financial-heading { position: absolute; left: 70.8%; top: 50%; margin: 0; color: white; font-size: 1.3cqw; font-weight: 600; }
+.hr-employees-heading { position: absolute; left: 70.72%; top: 28%; margin: 0; color: white; font-size: 1.3cqw; font-weight: 600; }
+.hr-performance-heading, .hr-overtime-heading, .hr-marital-heading, .hr-term-overtime-heading {
+  position: absolute; margin: 0; font-size: 0.95cqw; font-weight: 600;
+}
+.hr-performance-heading { left: 34.24%; top: 58.125%; }
+.hr-overtime-heading { left: 52.4%; top: 58.125%; }
+.hr-marital-heading { left: 53.44%; top: 58.5%; }
+.hr-term-overtime-heading { left: 53.44%; top: 76.5%; }
+.hr-trend-legend { position: absolute; display: flex; gap: 2.8cqw; left: 6.64%; top: 51.2%; font-size: 1cqw; }
+.hr-trend-legend span::before { content: ''; display: inline-block; width: 0.9cqw; height: 0.9cqw; margin-right: 0.6cqw; background: var(--hr-mid-teal); }
+.hr-trend-legend span:nth-child(2)::before { background: var(--hr-gold); }
+.hr-trend-legend span:nth-child(3)::before { background: var(--hr-stripe); }
+.hr-satisfaction-select { position: absolute; display: flex; align-items: center; left: 34.48%; top: 59.375%; width: 28%; height: 3.125%; justify-content: space-between; }
+.hr-satisfaction-select select { width: 44%; padding: 0; background: transparent; border: 0; font-size: 0.95cqw; }
+.hr-satisfaction-select b { font-size: 0.9cqw; }
+.hr-salary-selector { position: absolute; left: 6.96%; top: 58.375%; width: 16%; height: 3.125%; border: 0; background: transparent; }
+.hr-zone { position: absolute; min-height: 0; }
+.hr-rate-overlay { z-index: 1; pointer-events: none; }
+.hr-sheet { display: flex; flex-direction: column; min-height: 0; width: 100%; height: 100%; }
+.hr-sheet h2 { flex: 0 0 auto; margin: 0 0 0.7cqw; font-size: 1cqw; font-weight: 600; line-height: 1.35; }
+.hr-kind-departments h2, .hr-sheet-age h2, .hr-kind-columns h2 { font-weight: 700; letter-spacing: 0.2cqw; }
+.hr-sheet-age h2 { color: white; }
+.hr-chart { flex: 1 1 0; width: 100%; min-height: 0; overflow: hidden; }
+.hr-chart > div { width: 100%; height: 100%; }
+.hr-summary { width: 100%; height: 100%; background: transparent; border: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.hr-summary strong { font-size: 2.2cqw; line-height: 1.25; }
+.hr-summary b { margin-top: 0.4cqw; font-size: 1.3cqw; font-weight: 600; }
+.hr-sheet-new, .hr-sheet-news { color: white; }
+.hr-sheet-news .hr-summary strong, .hr-sheet-terms .hr-summary strong { font-size: 1.65cqw; }
+.hr-money { display: flex; height: 100%; align-items: center; justify-content: space-around; gap: 0.6cqw; }
+.hr-money > div { flex: 1; text-align: center; }
+.hr-money span { display: block; min-height: 2.6cqw; color: var(--hr-muted); font-size: 0.9cqw; line-height: 1.3; }
+.hr-money strong { color: white; font-size: 1.3cqw; white-space: nowrap; }
+.hr-gender { display: flex; height: 100%; width: 100%; align-items: center; justify-content: space-around; }
+.hr-gender button { display: flex; align-items: center; flex: 1; height: 100%; border: 0; border-right: 1px dashed var(--hr-line); background: transparent; padding: 0; gap: 0.5cqw; }
+.hr-gender svg { flex: 0 0 1.8cqw; width: 1.8cqw; height: 3cqw; color: var(--hr-gold); }
+.hr-gender strong { display: block; font-size: 2cqw; line-height: 1.3; font-weight: 500; }
+.hr-gender small { display: block; font-size: 1cqw; }
+.hr-sheet-genderinc .hr-gender strong { font-size: 1.4cqw; }
+.hr-sheet-gendern, .hr-sheet-gendert { color: var(--hr-gold); }
+.hr-departments { flex: 1; display: flex; flex-direction: column; justify-content: space-around; min-height: 0; }
+.hr-departments button { display: flex; align-items: center; justify-content: space-around; width: 100%; background: transparent; border: 0; padding: 0.3cqw; }
+.hr-departments svg { width: 3.2cqw; height: 3.2cqw; color: var(--hr-mid-teal); stroke-width: 1.3; }
+.hr-departments button > span { width: 70%; }
+.hr-departments strong { display: block; font-size: 1.6cqw; }
+.hr-departments small { display: block; font-size: 0.95cqw; line-height: 1.3; }
+.hr-education { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1cqw; }
+.hr-education button { flex: 1; text-align: center; border: 0; padding: 0.4cqw; background: transparent; }
+.hr-education strong { display: block; font-size: 1.9cqw; }
+.hr-education span { font-size: 0.95cqw; }
+.hr-table-scroll { flex: 1; min-height: 0; overflow: auto; }
+.hr-table-scroll table { width: 100%; border-collapse: collapse; font-size: 0.9cqw; line-height: 1.3; }
+.hr-table-scroll th, .hr-table-scroll td { padding: 0.38cqw 0.35cqw; vertical-align: middle; text-align: left; }
+.hr-table-scroll thead { border-bottom: 1px solid var(--hr-line); }
+.hr-table-scroll thead th { font-weight: 400; }
+.hr-table-scroll tbody th { font-weight: 400; }
+.hr-table-scroll td { text-align: center; font-weight: 600; }
+.hr-table-scroll tbody tr:nth-child(even) { background: var(--hr-stripe); }
+.hr-table-scroll tbody button { display: block; width: 100%; border: 0; background: transparent; padding: 0; text-align: left; }
+.hr-table-scroll tbody button:not(:disabled):hover { text-decoration: underline; }
+.hr-table-scroll table.hr-metric-table th, .hr-table-scroll table.hr-metric-table td { padding: 1cqw 0.35cqw; }
+.hr-table-scroll table.hr-metric-table tbody tr:nth-child(even) { background: #d3e2d7; }
+.hr-sheet-term-reas th { max-width: 9cqw; }
+.hr-sheet-worked-companies td, .hr-sheet-rate-hike td { background: var(--hr-gold); border: 1px solid white; font-weight: 400; }
+.hr-employee-list { height: 100%; min-height: 0; overflow-y: auto; scrollbar-color: #b9b9b9 #eeeeee; padding-right: 0.3cqw; }
+.hr-employee { display: grid; grid-template-columns: 1fr 1.05fr; gap: 0.6cqw; min-height: 6.5cqw; border-top: 1px dashed #9f8c56; padding: 0.65cqw 0; font-size: 0.9cqw; line-height: 1.4; }
+.hr-employee > div { min-width: 0; }
+.hr-employee strong { display: block; font-size: 1.05cqw; font-weight: 500; margin: 0.3cqw 0; }
+.hr-employee span, .hr-employee i { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hr-employee i { font-size: 0.9cqw; }
+.hr-employee b { font-weight: 700; }
+.hr-status { margin: auto; padding: 0.5cqw; font-size: 0.85cqw; }
+.hr-refresh { position: absolute; top: 0; right: 0; z-index: 2; background: var(--hr-paper); font-size: 0.8cqw; padding: 0.2cqw; }
+.hr-error { color: #a00024; background: #fff4f4; }
+.hr-footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 8px 36px 16px; font-size: 12px; color: var(--hr-teal); }
+.hr-footer > span { margin-right: auto; }
+.hr-footer button { display: flex; align-items: center; gap: 4px; background: transparent; border: 0; cursor: pointer; }
+.hr-footer svg { width: 15px; height: 15px; }

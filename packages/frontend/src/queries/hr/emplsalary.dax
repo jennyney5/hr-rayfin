@@ -1,0 +1,27 @@
+DEFINE VAR _TopEmployees = CALCULATETABLE(
+    SELECTCOLUMNS(TOPN(10, SUMMARIZECOLUMNS('Employee Months'[EmpID], "RankSalary", [Salary CY]), [RankSalary], DESC, 'Employee Months'[EmpID], ASC), "EmployeeKey", 'Employee Months'[EmpID]),
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value]),
+    TREATAS({/*__YEAR__*/}, 'Employee Months'[SnapshotYear]),
+    TREATAS({/*__MONTH__*/}, 'Employee Months'[SnapshotMonth])
+)
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'Employee Months'[EmpID],
+        'Employee Months'[Department],
+        'Employee Months'[Gender],
+        'Employee Months'[JobRole],
+        'Employee Months'[StartDate],
+        'Employee Months'[MonthlyIncome],
+        "Value", [Salary CY],
+        "Income", [Income Sum]
+    )
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value]),
+    TREATAS({/*__YEAR__*/}, 'Employee Months'[SnapshotYear]),
+    TREATAS({/*__MONTH__*/}, 'Employee Months'[SnapshotMonth]),
+    KEEPFILTERS(TREATAS(_TopEmployees, 'Employee Months'[EmpID]))
+)
+ORDER BY [Value] DESC, 'Employee Months'[EmpID]

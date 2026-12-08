@@ -1,0 +1,15 @@
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'Employee Months'[TerminationReason],
+        "Value", [Terminated Employees],
+        "Share", DIVIDE([Terminated Employees], CALCULATE([Terminated Employees], REMOVEFILTERS('Employee Months'[TerminationReason])))
+    )
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value]),
+    TREATAS({/*__YEAR__*/}, 'Employee Months'[SnapshotYear]),
+    TREATAS({/*__MONTH__*/}, 'Employee Months'[SnapshotMonth]),
+    KEEPFILTERS(FILTER(VALUES('Employee Months'[TerminationReason]), 'Employee Months'[TerminationReason] <> "nan"))
+)
+ORDER BY 'Employee Months'[TerminationReason]

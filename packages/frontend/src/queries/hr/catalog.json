@@ -1,0 +1,958 @@
+{
+  "worksheets": {
+    "Age": {
+      "dimensions": [
+        "AgeGroup"
+      ],
+      "expressions": {
+        "Value": "[Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#Total Users"
+      },
+      "kind": "bar",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "age"
+    },
+    "Dep": {
+      "dimensions": [
+        "Department"
+      ],
+      "expressions": {
+        "Value": "[Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#Total Users"
+      },
+      "kind": "departments",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "dep"
+    },
+    "Gender": {
+      "dimensions": [
+        "Gender"
+      ],
+      "expressions": {
+        "Value": "[Employees]",
+        "Share": "DIVIDE([Employees], CALCULATE([Employees], REMOVEFILTERS('Employee Months'[Gender])))"
+      },
+      "sourceMeasures": {
+        "Value": "#Total Users",
+        "Share": "% of Total #Total Users"
+      },
+      "kind": "gender",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "gender"
+    },
+    "Money_Stats": {
+      "dimensions": [],
+      "expressions": {
+        "Hourly": "[Hourly Rate]",
+        "MonthlyRate": "[Monthly Rate]",
+        "Income": "[Monthly Income]"
+      },
+      "sourceMeasures": {
+        "Hourly": "Hourly Rate",
+        "MonthlyRate": "Monthly Rate",
+        "Income": "Monthly Income"
+      },
+      "kind": "money",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "money-stats"
+    },
+    "New": {
+      "dimensions": [],
+      "expressions": {
+        "Value": "[New Employees]",
+        "Terminated": "[Terminated Employees]",
+        "Rate": "[New Percent]"
+      },
+      "sourceMeasures": {
+        "Value": "#New",
+        "Terminated": "#Terminated",
+        "Rate": "New,  %"
+      },
+      "kind": "summary",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "new"
+    },
+    "Term": {
+      "dimensions": [],
+      "expressions": {
+        "Value": "[New Employees]",
+        "Terminated": "[Terminated Employees]",
+        "Rate": "[Terminated Percent]"
+      },
+      "sourceMeasures": {
+        "Value": "#New",
+        "Terminated": "#Terminated",
+        "Rate": "Term, %"
+      },
+      "kind": "summary",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "term"
+    },
+    "Sat_Matrix": {
+      "dimensions": [
+        "__SAT_FIELD__",
+        "__COMPARISON_FIELD__"
+      ],
+      "expressions": {
+        "Value": "[Employees]",
+        "Share": "DIVIDE([Employees], CALCULATE([Employees], REMOVEFILTERS('Employee Months'[__COMPARISON_FIELD__])))"
+      },
+      "sourceMeasures": {
+        "Value": "#Total Users",
+        "Share": "% of Total #Total Users"
+      },
+      "kind": "heatmap",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "sat-matrix"
+    },
+    "Slab": {
+      "dimensions": [
+        "SalarySlab"
+      ],
+      "expressions": {
+        "Value": "[Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#Total Users"
+      },
+      "kind": "columns",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "slab"
+    },
+    "TimeLine": {
+      "dimensions": [
+        "SnapshotMonth",
+        "EmployeeColor"
+      ],
+      "expressions": {
+        "Value": "[Employees CY]",
+        "Prior": "CALCULATE([Employees PY], REMOVEFILTERS('Employee Months'[EmployeeColor]))"
+      },
+      "sourceMeasures": {
+        "Value": "#Total Users CY",
+        "Prior": "#Total Users PY"
+      },
+      "kind": "stacked-trend",
+      "period": false,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "timeline"
+    },
+    "Education": {
+      "dimensions": [
+        "__SALARY_FIELD__"
+      ],
+      "expressions": {
+        "Hourly": "[Hourly Rate CY]",
+        "Value": "[Salary CY]"
+      },
+      "sourceMeasures": {
+        "Hourly": "Hourly Rate",
+        "Value": "Salary"
+      },
+      "kind": "salary-table",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "currency",
+      "slug": "education"
+    },
+    "EmplSalary": {
+      "dimensions": [
+        "EmpID",
+        "Department",
+        "Gender",
+        "JobRole",
+        "StartDate",
+        "MonthlyIncome"
+      ],
+      "expressions": {
+        "Value": "[Salary CY]",
+        "Income": "[Income Sum]"
+      },
+      "sourceMeasures": {
+        "Value": "Salary CY",
+        "Income": "Sum of Monthly Income"
+      },
+      "kind": "employees",
+      "period": true,
+      "extraFilter": null,
+      "top": 10,
+      "format": "currency",
+      "slug": "emplsalary"
+    },
+    "GenderInc": {
+      "dimensions": [
+        "Gender"
+      ],
+      "expressions": {
+        "Value": "[Salary CY]",
+        "Share": "DIVIDE([Salary CY], CALCULATE([Salary CY], REMOVEFILTERS('Employee Months'[Gender])))"
+      },
+      "sourceMeasures": {
+        "Value": "Salary CY",
+        "Share": "% of Total Salary CY"
+      },
+      "kind": "gender",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "currency",
+      "slug": "genderinc"
+    },
+    "Hike Salary Rate": {
+      "dimensions": [
+        "PercentSalaryHike"
+      ],
+      "expressions": {
+        "Value": "[Employees]",
+        "Salary": "[Salary CY]"
+      },
+      "sourceMeasures": {
+        "Value": "#Total Users",
+        "Salary": "Salary CY"
+      },
+      "kind": "circles",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "hike-salary-rate"
+    },
+    "NewS": {
+      "dimensions": [],
+      "expressions": {
+        "Value": "[Salary CY]"
+      },
+      "sourceMeasures": {
+        "Value": "Salary CY"
+      },
+      "kind": "summary",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "currency",
+      "slug": "news"
+    },
+    "TermS": {
+      "dimensions": [],
+      "expressions": {
+        "Value": "[Terminated Salary]"
+      },
+      "sourceMeasures": {
+        "Value": "Salary CY"
+      },
+      "kind": "summary",
+      "period": false,
+      "extraFilter": null,
+      "top": null,
+      "format": "currency",
+      "slug": "terms"
+    },
+    "OvetTimeInc": {
+      "dimensions": [
+        "OverTime"
+      ],
+      "expressions": {
+        "Value": "[Salary CY]"
+      },
+      "sourceMeasures": {
+        "Value": "Salary CY"
+      },
+      "kind": "donut",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "currency",
+      "slug": "ovettimeinc"
+    },
+    "PerfRating": {
+      "dimensions": [
+        "PerformanceRating"
+      ],
+      "expressions": {
+        "Value": "[Salary CY]"
+      },
+      "sourceMeasures": {
+        "Value": "Salary CY"
+      },
+      "kind": "donut",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "currency",
+      "slug": "perfrating"
+    },
+    "SalaryTime": {
+      "dimensions": [
+        "SnapshotMonth"
+      ],
+      "expressions": {
+        "Value": "[Salary CY]",
+        "Prior": "[Salary PY]",
+        "Label": "IF(SELECTEDVALUE('Employee Months'[SnapshotMonth]) = [Selected Month], [Salary CY])"
+      },
+      "sourceMeasures": {
+        "Value": "Salary CY",
+        "Prior": "Salary PY",
+        "Label": "Label New Inc"
+      },
+      "kind": "trend",
+      "period": false,
+      "extraFilter": null,
+      "top": null,
+      "format": "currency",
+      "slug": "salarytime"
+    },
+    "DepN": {
+      "dimensions": [
+        "Department"
+      ],
+      "expressions": {
+        "Value": "[New Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#New"
+      },
+      "kind": "departments",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "depn"
+    },
+    "EducationN": {
+      "dimensions": [
+        "EducationField"
+      ],
+      "expressions": {
+        "Value": "[New Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#New"
+      },
+      "kind": "education",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "educationn"
+    },
+    "EmplNewTab": {
+      "dimensions": [
+        "EmpID",
+        "Department",
+        "Gender",
+        "JobRole",
+        "StartDate",
+        "MonthlyIncome",
+        "MaritalStatus"
+      ],
+      "expressions": {
+        "Value": "[Monthly Income]",
+        "Income": "[Income Sum]"
+      },
+      "sourceMeasures": {
+        "Income": "Sum of Monthly Income"
+      },
+      "kind": "employees",
+      "period": true,
+      "extraFilter": "IsNew",
+      "top": null,
+      "format": "currency",
+      "slug": "emplnewtab"
+    },
+    "GenderN": {
+      "dimensions": [
+        "Gender"
+      ],
+      "expressions": {
+        "Value": "[New Employees]",
+        "Share": "DIVIDE([New Employees], CALCULATE([New Employees], REMOVEFILTERS('Employee Months'[Gender])))"
+      },
+      "sourceMeasures": {
+        "Value": "#New",
+        "Share": "% of Total #New"
+      },
+      "kind": "gender",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "gendern"
+    },
+    "JobN": {
+      "dimensions": [
+        "JobRole"
+      ],
+      "expressions": {
+        "Value": "[New Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#New"
+      },
+      "kind": "table",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "jobn"
+    },
+    "NewTimeline": {
+      "dimensions": [
+        "StartMonth"
+      ],
+      "expressions": {
+        "Value": "[New CY]",
+        "Prior": "[New PY]",
+        "Label": "IF(SELECTEDVALUE('Employee Months'[StartMonth]) = [Selected Month], [New CY])"
+      },
+      "sourceMeasures": {
+        "Value": "#New CY",
+        "Prior": "#New PY",
+        "Label": "Label New"
+      },
+      "kind": "trend",
+      "period": false,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "newtimeline"
+    },
+    "SlabN": {
+      "dimensions": [
+        "SalarySlab"
+      ],
+      "expressions": {
+        "Value": "[New Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#New"
+      },
+      "kind": "columns",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "slabn"
+    },
+    "EmplTerTab": {
+      "dimensions": [
+        "EmpID",
+        "Department",
+        "Gender",
+        "JobRole",
+        "StartDate",
+        "MonthlyIncome",
+        "EndDate",
+        "TerminationReason"
+      ],
+      "expressions": {
+        "Value": "[Monthly Income]",
+        "Income": "[Income Sum]"
+      },
+      "sourceMeasures": {
+        "Income": "Sum of Monthly Income"
+      },
+      "kind": "employees",
+      "period": true,
+      "extraFilter": "IsTerminated",
+      "top": null,
+      "format": "currency",
+      "slug": "empltertab"
+    },
+    "GenderT": {
+      "dimensions": [
+        "Gender"
+      ],
+      "expressions": {
+        "Value": "[Terminated Employees]",
+        "Share": "DIVIDE([Terminated Employees], CALCULATE([Terminated Employees], REMOVEFILTERS('Employee Months'[Gender])))"
+      },
+      "sourceMeasures": {
+        "Value": "#Terminated",
+        "Share": "% of Total #Terminated"
+      },
+      "kind": "gender",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "gendert"
+    },
+    "JobT": {
+      "dimensions": [
+        "JobRole"
+      ],
+      "expressions": {
+        "Value": "[Terminated Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#Terminated"
+      },
+      "kind": "table",
+      "period": true,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "jobt"
+    },
+    "Marital": {
+      "dimensions": [
+        "MaritalStatus"
+      ],
+      "expressions": {
+        "Value": "[Employees]",
+        "Share": "DIVIDE([Employees], CALCULATE([Employees], REMOVEFILTERS('Employee Months'[MaritalStatus])))"
+      },
+      "sourceMeasures": {
+        "Value": "#Total Users",
+        "Share": "% of Total #Total Users"
+      },
+      "kind": "donut",
+      "period": true,
+      "extraFilter": "IsTerminated",
+      "top": null,
+      "format": "integer",
+      "slug": "marital"
+    },
+    "OvetTimeTer": {
+      "dimensions": [
+        "OverTime"
+      ],
+      "expressions": {
+        "Value": "[Employees]",
+        "Share": "DIVIDE([Employees], CALCULATE([Employees], REMOVEFILTERS('Employee Months'[OverTime])))"
+      },
+      "sourceMeasures": {
+        "Value": "#Total Users",
+        "Share": "% of Total #Total Users"
+      },
+      "kind": "donut",
+      "period": true,
+      "extraFilter": "IsTerminated",
+      "top": null,
+      "format": "integer",
+      "slug": "ovettimeter"
+    },
+    "Rate_Hike": {
+      "dimensions": [
+        "PercentSalaryHike"
+      ],
+      "expressions": {
+        "Value": "[Terminated Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#Terminated"
+      },
+      "kind": "table",
+      "period": true,
+      "extraFilter": "IsTerminated",
+      "top": null,
+      "format": "integer",
+      "slug": "rate-hike"
+    },
+    "TermAttr": {
+      "dimensions": [
+        "SnapshotMonth"
+      ],
+      "expressions": {
+        "Prior": "[Terminated PY]",
+        "Rate": "[Attrition Rate]"
+      },
+      "sourceMeasures": {
+        "Prior": "#Terminated PY",
+        "Rate": "Attr %"
+      },
+      "kind": "rate-trend",
+      "period": false,
+      "extraFilter": null,
+      "top": null,
+      "format": "percent",
+      "slug": "termattr"
+    },
+    "TermTimelineT": {
+      "dimensions": [
+        "SnapshotMonth",
+        "SelectedMonthTerm"
+      ],
+      "expressions": {
+        "Value": "[Terminated CY]",
+        "Prior": "CALCULATE([Terminated PY], REMOVEFILTERS('Employee Months'[EndMonth]))",
+        "AllYears": "[Terminated Employees]",
+        "Rate": "[Attrition Rate]",
+        "Label": "IF(SELECTEDVALUE('Employee Months'[EndMonth]) = [Selected Month], [Terminated CY])"
+      },
+      "sourceMeasures": {
+        "Value": "#Terminated CY",
+        "Prior": "#Terminated PY",
+        "AllYears": "#Terminated",
+        "Rate": "Attr %",
+        "Label": "Label Term"
+      },
+      "kind": "trend",
+      "period": false,
+      "extraFilter": null,
+      "top": null,
+      "format": "integer",
+      "slug": "termtimelinet"
+    },
+    "Term_Reas": {
+      "dimensions": [
+        "TerminationReason"
+      ],
+      "expressions": {
+        "Value": "[Terminated Employees]",
+        "Share": "DIVIDE([Terminated Employees], CALCULATE([Terminated Employees], REMOVEFILTERS('Employee Months'[TerminationReason])))"
+      },
+      "sourceMeasures": {
+        "Value": "#Terminated",
+        "Share": "% of Total #Terminated"
+      },
+      "kind": "table",
+      "period": true,
+      "extraFilter": "KEEPFILTERS(FILTER(VALUES('Employee Months'[TerminationReason]), 'Employee Months'[TerminationReason] <> \"nan\"))",
+      "top": null,
+      "format": "integer",
+      "slug": "term-reas"
+    },
+    "Worked_Companies": {
+      "dimensions": [
+        "NumCompaniesWorked"
+      ],
+      "expressions": {
+        "Value": "[Terminated Employees]"
+      },
+      "sourceMeasures": {
+        "Value": "#Terminated"
+      },
+      "kind": "table",
+      "period": true,
+      "extraFilter": "IsTerminated",
+      "top": null,
+      "format": "integer",
+      "slug": "worked-companies"
+    }
+  },
+  "layouts": {
+    "HR_Dashboard": [
+      {
+        "sheet": "TimeLine",
+        "x": 6.24,
+        "y": 27.125,
+        "w": 37.44,
+        "h": 23.375
+      },
+      {
+        "sheet": "Gender",
+        "x": 47.52,
+        "y": 45.5,
+        "w": 15.92,
+        "h": 8.625
+      },
+      {
+        "sheet": "New",
+        "x": 47.68,
+        "y": 27.0,
+        "w": 6.0,
+        "h": 8.75
+      },
+      {
+        "sheet": "Term",
+        "x": 57.04,
+        "y": 27.0,
+        "w": 6.0,
+        "h": 8.75
+      },
+      {
+        "sheet": "Dep",
+        "x": 7.44,
+        "y": 59.25,
+        "w": 20.0,
+        "h": 31.875
+      },
+      {
+        "sheet": "Age",
+        "x": 71.68,
+        "y": 27.125,
+        "w": 20.08,
+        "h": 18.0
+      },
+      {
+        "sheet": "Money_Stats",
+        "x": 71.04,
+        "y": 79.375,
+        "w": 21.36,
+        "h": 8.625
+      },
+      {
+        "sheet": "Slab",
+        "x": 71.84,
+        "y": 56.5,
+        "w": 20.32,
+        "h": 16.625
+      },
+      {
+        "sheet": "Sat_Matrix",
+        "x": 33.76,
+        "y": 65.75,
+        "w": 28.4,
+        "h": 23.875
+      }
+    ],
+    "NEW": [
+      {
+        "sheet": "DepN",
+        "x": 7.44,
+        "y": 59.25,
+        "w": 20.0,
+        "h": 31.875
+      },
+      {
+        "sheet": "NewTimeline",
+        "x": 6.96,
+        "y": 27.125,
+        "w": 36.64,
+        "h": 25.125
+      },
+      {
+        "sheet": "JobN",
+        "x": 48.0,
+        "y": 23.125,
+        "w": 14.48,
+        "h": 29.125
+      },
+      {
+        "sheet": "EducationN",
+        "x": 35.2,
+        "y": 83.625,
+        "w": 27.12,
+        "h": 6.5
+      },
+      {
+        "sheet": "SlabN",
+        "x": 34.96,
+        "y": 59.25,
+        "w": 27.44,
+        "h": 21.875
+      },
+      {
+        "sheet": "EmplNewTab",
+        "x": 71.28,
+        "y": 33.5,
+        "w": 20.56,
+        "h": 57.625
+      },
+      {
+        "sheet": "GenderN",
+        "x": 71.28,
+        "y": 23.625,
+        "w": 19.36,
+        "h": 8.0
+      }
+    ],
+    "Salary": [
+      {
+        "sheet": "SalaryTime",
+        "x": 6.24,
+        "y": 27.125,
+        "w": 37.44,
+        "h": 26.375
+      },
+      {
+        "sheet": "GenderInc",
+        "x": 47.52,
+        "y": 45.5,
+        "w": 15.92,
+        "h": 8.625
+      },
+      {
+        "sheet": "NewS",
+        "x": 46.96,
+        "y": 28.875,
+        "w": 6.8,
+        "h": 6.875
+      },
+      {
+        "sheet": "TermS",
+        "x": 57.04,
+        "y": 29.625,
+        "w": 6.0,
+        "h": 6.125
+      },
+      {
+        "sheet": "OvetTimeInc",
+        "x": 49.52,
+        "y": 60.125,
+        "w": 14.0,
+        "h": 17.375
+      },
+      {
+        "sheet": "Education",
+        "x": 7.2,
+        "y": 62.125,
+        "w": 21.84,
+        "h": 27.0
+      },
+      {
+        "sheet": "Hike Salary Rate",
+        "x": 32.8,
+        "y": 77.375,
+        "w": 30.72,
+        "h": 13.0
+      },
+      {
+        "sheet": "Money_Stats",
+        "x": 71.36,
+        "y": 79.5,
+        "w": 20.8,
+        "h": 9.0
+      },
+      {
+        "sheet": "PerfRating",
+        "x": 32.0,
+        "y": 60.0,
+        "w": 15.76,
+        "h": 17.75
+      },
+      {
+        "sheet": "EmplSalary",
+        "x": 71.36,
+        "y": 35.125,
+        "w": 20.8,
+        "h": 37.75
+      }
+    ],
+    "TERMINATED": [
+      {
+        "sheet": "JobT",
+        "x": 48.0,
+        "y": 23.125,
+        "w": 14.48,
+        "h": 29.125
+      },
+      {
+        "sheet": "EmplTerTab",
+        "x": 71.28,
+        "y": 33.5,
+        "w": 20.96,
+        "h": 57.625
+      },
+      {
+        "sheet": "GenderT",
+        "x": 71.28,
+        "y": 23.625,
+        "w": 19.36,
+        "h": 8.0
+      },
+      {
+        "sheet": "TermAttr",
+        "x": 6.88,
+        "y": 27.875,
+        "w": 36.64,
+        "h": 22.0
+      },
+      {
+        "sheet": "TermTimelineT",
+        "x": 6.96,
+        "y": 28.25,
+        "w": 36.64,
+        "h": 24.0
+      },
+      {
+        "sheet": "Worked_Companies",
+        "x": 6.64,
+        "y": 58.75,
+        "w": 9.6,
+        "h": 32.5
+      },
+      {
+        "sheet": "Rate_Hike",
+        "x": 18.16,
+        "y": 58.75,
+        "w": 10.4,
+        "h": 32.5
+      },
+      {
+        "sheet": "Term_Reas",
+        "x": 32.88,
+        "y": 58.875,
+        "w": 16.24,
+        "h": 31.875
+      },
+      {
+        "sheet": "Marital",
+        "x": 51.2,
+        "y": 58.375,
+        "w": 12.56,
+        "h": 16.875
+      },
+      {
+        "sheet": "OvetTimeTer",
+        "x": 51.12,
+        "y": 77.5,
+        "w": 12.8,
+        "h": 15.75
+      }
+    ]
+  },
+  "actionSources": {
+    "NEW": [
+      "SlabN",
+      "DepN",
+      "JobN",
+      "EducationN"
+    ],
+    "TERMINATED": [
+      "Term_Reas",
+      "Rate_Hike",
+      "Worked_Companies",
+      "Marital",
+      "OvetTimeTer",
+      "JobT"
+    ],
+    "Salary": [
+      "GenderInc",
+      "Education",
+      "PerfRating",
+      "OvetTimeInc",
+      "Hike Salary Rate"
+    ],
+    "HR_Dashboard": [
+      "Sat_Matrix",
+      "Dep",
+      "Age",
+      "Slab",
+      "Gender"
+    ]
+  }
+}

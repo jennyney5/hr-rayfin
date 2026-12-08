@@ -1,0 +1,13 @@
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'Employee Months'[SnapshotMonth],
+        'Employee Months'[EmployeeColor],
+        "Value", [Employees CY],
+        "Prior", CALCULATE([Employees PY], REMOVEFILTERS('Employee Months'[EmployeeColor]))
+    )
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value])
+)
+ORDER BY 'Employee Months'[SnapshotMonth], 'Employee Months'[EmployeeColor]

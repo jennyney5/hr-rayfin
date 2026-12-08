@@ -1,0 +1,12 @@
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'Employee Months'[SnapshotMonth],
+        "Prior", [Terminated PY],
+        "Rate", [Attrition Rate]
+    )
+    /*__INTERACTIONS__*/,
+    TREATAS({/*__YEAR__*/}, 'Selected Year'[Value]),
+    TREATAS({/*__MONTH__*/}, 'Selected Month'[Value])
+)
+ORDER BY 'Employee Months'[SnapshotMonth]
